@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with roles and permissions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MODERATOR", "STUDENT"] },
+        "avatar": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "reputation": { "type": "integer" },
+        "articlesRead": { "type": "array" },
+        "likedArticles": { "type": "array" },
+        "commentsCount": { "type": "integer" },
+        "suspended": { "type": "boolean" }
+      },
+      "required": ["id", "username", "email", "role"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Vulnerability and reverse engineering training posts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "content": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "category": { "type": "string", "enum": ["WEB_SEC", "REVERSE", "PENTEST", "BLUE_TEAM", "MALWARE"] },
+        "tags": { "type": "array" },
+        "readTime": { "type": "string" },
+        "author": { "type": "object" },
+        "date": { "type": "string" },
+        "views": { "type": "integer" },
+        "likes": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "commentsCount": { "type": "integer" }
+      },
+      "required": ["id", "title", "category", "published"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment submissions on posts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "userRole": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "approved": { "type": "boolean" }
+      },
+      "required": ["id", "postId", "userId", "content"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Systems audit activity logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userEmail": { "type": "string" }
+      },
+      "required": ["id", "action", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Collection storing User profile specifications"
+    },
+    "posts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Collection storing Hack4Learn tutorials and vulnerability analyses"
+    },
+    "comments/{commentId}": {
+      "schema": "Comment",
+      "description": "User feedback comments awaiting moderation or already approved"
+    },
+    "logs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "System monitoring and authorization events"
+    }
+  }
+}

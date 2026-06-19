@@ -1,0 +1,6 @@
+{
+  "name": "Hack4Learn",
+  "description": "A premium, futuristic cybersecurity blogging and learning platform featuring ethical hacking tutorials, cybersecurity analyses, interactive terminal dashboards, and a complete admin post publisher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
